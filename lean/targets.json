@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-091310-78E4-LewisWonSparseCrosswordRookPlacementBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "233d8b75fa1d49fc1be47c03e9ac34a3a7e80f8b03871fbecd82881d97a7c107",
+      "source": {
+        "revision": "fd5b7daec46cb90a7226f1678c51663260dfcc13",
+        "path": "README.md",
+        "sha256": "7ff16a73010bcc7c762253b2c273258dde67242c0579965f9cdef3ae875917b9",
+        "authors": [
+          "Joel Brewster Lewis",
+          "Robert Won"
+        ],
+        "locator": "Section 2, Conjecture 2.4, printed and PDF page 6. Grid and complete rook-placement definitions on page 3.",
+        "prior_credit": "Lewis and Won stated both clauses in the original preprint. Trureturing’s fixed formal proof establishes the eventual upper bound for every sparse black-square sequence and produces a family attaining the bound asymptotically with a growing number of black squares."
+      },
+      "reading": {
+        "en": {
+          "statement": "For an $n\\times n$ crossword grid $G$, let $|\\mathrm{RP}(G)|$ count its complete non-attacking rook placements. For a grid with $k$ black squares, set\n$$\nB(n,k)=\\frac{n^{4k}}{2^{4k}}\\,(n-3k)!.\n$$\n\n1. For every sequence of nonnegative integers $k=k(n)$ with $k=o(n)$, for all sufficiently large $n$, every $n\\times n$ crossword grid $G$ with exactly $k(n)$ black squares satisfies\n$$\n|\\mathrm{RP}(G)|\\le B(n,k(n)).\n$$\n\n2. There exist a sequence $k=k(n)$ with $k=o(n)$ and $n\\times n$ crossword grids $G_n$ with exactly $k(n)$ black squares such that\n$$\n\\lim_{n\\to\\infty}\\frac{|\\mathrm{RP}(G_n)|}{B(n,k(n))}=1.\n$$",
+          "title": "Lewis–Won Conjecture 2.4 on a sharp rook-placement bound for crossword grids with few black squares",
+          "value": "The conjecture gives a common upper scale for all arrangements with a sublinear black-square count and asks whether grids attain that scale asymptotically."
+        },
+        "zh": {
+          "statement": "设 $|\\mathrm{RP}(G)|$ 为 $n\\times n$ 填字棋盘 $G$ 上完整且互不攻击的车摆放数。对含 $k$ 个黑格的棋盘，令\n$$\nB(n,k)=\\frac{n^{4k}}{2^{4k}}\\,(n-3k)!.\n$$\n\n1. 对任意满足 $k=o(n)$ 的非负整数序列 $k=k(n)$，当 $n$ 充分大时，每个恰含 $k(n)$ 个黑格的 $n\\times n$ 填字棋盘 $G$ 都满足\n$$\n|\\mathrm{RP}(G)|\\le B(n,k(n)).\n$$\n\n2. 存在满足 $k=o(n)$ 的序列 $k=k(n)$ 和一族恰含 $k(n)$ 个黑格的 $n\\times n$ 填字棋盘 $G_n$，使得\n$$\n\\lim_{n\\to\\infty}\\frac{|\\mathrm{RP}(G_n)|}{B(n,k(n))}=1.\n$$",
+          "title": "黑格稀少的填字棋盘上完整车摆放的渐近最优上界（Lewis–Won 猜想 2.4）",
+          "value": "这一猜想给出黑格数为次线性时所有棋盘布局的统一上界，并询问是否存在渐近达到该上界的棋盘族。"
+        }
+      }
+    }
+  }
 }
