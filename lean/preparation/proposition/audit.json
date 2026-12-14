@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "全白棋盘黑格数为零，全黑棋盘黑格数为 n²，零尺寸棋盘只有空染色。",
+      "clause": "grid-and-black-count",
+      "conclusion": "每个黑白染色恰对应一个 W，且 lewisWon24BlackCount W 等于原题的 k。",
+      "definitions": "方形棋盘由白格集确定，所有余下坐标为黑格。Target 第 7 行定义坐标类型，第 30–32 行的 Wᶜ.card 给出黑格数量。",
+      "dependencies": "坐标来自 Target 第 6–7 行，补集与基数使用 Mathlib 的有限类型和 Finset。已有解答的相应概念为 Cell 和 blackCount。",
+      "hypotheses": "方形与精确黑格数由原猜想及两个形式分句给定。论文第 3 页允许任意黑白数组。",
+      "nonvacuity": "每个 0≤k≤n² 的整数都可由某个 W 的补集实现。",
+      "quantifiers": "对每个自然数边长 n，W 可以遍历 Fin n × Fin n 的所有有限子集。",
+      "scope_and_credit": "作者的通用棋盘定义在 PDF 第 3 页，猜想在第 6 页取方形。适用布局包含相邻黑格、孤立白格及不连通情形。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单格白段受覆盖约束。空白格集只有空摆放。白格为二阶棋盘同一行的两格时，一个横段与两个纵段无法同时恰命中一次，计数为零。",
+      "clause": "complete-rook-count",
+      "conclusion": "互斥保证每段至多一车，覆盖保证至少一车。过滤 W.powerset 后的基数正是 |RP(G)|。",
+      "definitions": "同段要求行或列相同且两个端点之间的闭区间全部属于 W。极大连续白段由任一成员唯一确定。",
+      "dependencies": "Target 第 9–28 行使用同段谓词、有限幂集、谓词过滤及基数。上游 result 通过 rookCount 使用相同的计数概念。",
+      "hypotheses": "摆放只使用白格，横段和纵段各须恰命中一次。黑格可阻断同一行或列中的相互攻击。",
+      "nonvacuity": "全白方形棋盘的摆放与列置换一一对应，计数为 n!。",
+      "quantifiers": "对给定 W，先取所有白格子集 R。对 R 中每对不同格排除同行同段与同列同段，再对 W 中每格要求其横段与纵段各有车。",
+      "scope_and_credit": "论文 PDF 第 3 页定义 complete 和 RP(G)，并将完整摆放对应到完美匹配。登记中英均保留横纵白格段的完整性条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k=0 给出 n!。在 n≥3k 的尾部，阶乘采用通常的差，且正边长使 B 为正。",
+      "clause": "bound-scale",
+      "conclusion": "实数幂恒等式把两个 B 表达式逐项化为相同的数值。",
+      "definitions": "冻结题面及双语登记均使用 $B(n,k)=\\frac{n^{4k}}{2^{4k}}(n-3k)!$。Lean 用实数幂底 n/2、自然数指数 4*k 及自然数阶乘的实数提升。",
+      "dependencies": "Target 第 34–36 行定义 lewisWon24Bound。固定上游 result 的两个结论均使用 centeredScale。",
+      "hypotheses": "在论文的渐近范围内，最终 n≥3k 且 n>0。",
+      "nonvacuity": "例如 k=1 对所有 n≥3 都给出有定义且为正的共同尺度。",
+      "quantifiers": "B 接收自然数 n 和 k，每个给定尺寸及黑格数共用同一上界。",
+      "scope_and_credit": "PDF 第 6 页的分数上下各有 4k 次幂，后接 (n−3k)!。两种登记语言均在第一个陈列公式中保留三项结构。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许 K=0、常正数及增长中的次线性序列。n=0 的比值约定无碍尾部极限。",
+      "clause": "sparse-sequence",
+      "conclusion": "Target 第 40、44 行对两个分句使用同一小 o 关系。尾部可取 3K(n)≤n。",
+      "definitions": "实数提升后写 K=o(n)。因 n 最终为正，等价于 K(n)/n→0。",
+      "dependencies": "Target 使用 Mathlib 的实数提升、Filter.atTop 及 Asymptotics 小 o。上游第 40、54 行沿用该条件。",
+      "hypotheses": "原猜想用黑格数相对边长的次线性条件。",
+      "nonvacuity": "常值一与 ⌊√⌊√n⌋⌋ 都是非零的同域序列，其中后者趋于无穷。",
+      "quantifiers": "K 取值为非负整数，趋向关系沿自然数 n→∞。第一项任取 K，第二项存在 K。",
+      "scope_and_credit": "PDF 第 6 页的条件取决于黑格数量。PDF 第 8 页第 3 节的黑格不共边约束有自己的术语范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "全白情形取等。有限前缀可含不满足阶乘自然参数范围的尺寸，断言只要求尾部。",
+      "clause": "eventual-uniform-upper-bound",
+      "conclusion": "每个足够大的 n 上同时成立 $|\\mathrm{RP}(G)|\\le B(n,k(n))$。Target 第 40–42 行保留弱不等号。",
+      "definitions": "原式左边为完整摆放数，右边为同一 n 和 K n 的 B。Lean 以实数比较。",
+      "dependencies": "上游 result 第 40–42 行给出同一断言，第 60 行调用 eventually_rookCount_le_scale_of_sparse。修订 Solution 第 9–10 行以 (result.2.2.1 K hSparse).1 取得该不等式。",
+      "hypotheses": "实数提升的 K=o(n)，且在每次应用尾部断言时 W 的黑格数恰为 K n。",
+      "nonvacuity": "K=o(n) 最终给出 K≤n²，因此可选相应棋盘。若没有统一阈值，任意大尺寸的违例可选成一个棋盘族。",
+      "quantifiers": "先对 K 全称量化，再以 ∀ᶠ n in atTop 表达充分大 n，最后对该尺寸所有 W 全称量化。阈值可依 K，并对 W 一致。",
+      "scope_and_credit": "这是 Lewis 与 Won 猜想的第一项。登记中英文均保留对任意 K 的先行全称和尾部内的所有布局。固定 Trureturing 解答覆盖该范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "精确黑格数等式覆盖有限前缀。零尺寸处的表达式采用 Lean 的全定义约定，极限由尾部决定。",
+      "clause": "asymptotic-attainment",
+      "conclusion": "Target 第 43–46 行把第 6 页的 “achieved asymptotically for some G” 落实为存在棋盘族且计数与尺度之比趋于一。",
+      "definitions": "分子为 G n 的完整摆放数，分母为相同 n 和 K n 的 B。Tendsto 的目标是实数 1 的邻域滤子。",
+      "dependencies": "上游 result 第 52–57 行给出存在命题，第 63–64 行以 centered_quarterPower_witness 证明。修订 Solution 第 11–12 行投影存在证人，保留小 o、逐尺寸等式和比值极限。",
+      "hypotheses": "K 满足小 o，G n 有恰好 K n 个黑格。n>0 且 3K(n)≤n 最终成立，分母最终为正。",
+      "nonvacuity": "固定上游的居中对角线族取 K(n)=⌊√⌊√n⌋⌋，具有增长的正黑格数。另取单个居中黑格，四个断开白段长度为 a,b,c,d，计数为 abcd(n−3)!。每个长度除以 n/2 都趋于一。",
+      "quantifiers": "同时存在 K 与依 n 取值的棋盘族 G，黑格数等式对所有 n 成立。比值沿 n→∞ 取极限。",
+      "scope_and_credit": "原题达界使用一个棋盘族。Trureturing 的证人额外满足 K→∞ 及 K=o(√n)。固定 result 第 50–51 行在 K(n)=⌊√n⌋ 时使最大比值趋于 e^(−4)，界定任意稀疏序列都达界这一更强主张的范围。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "083f3f2ec8a0c3c651e00ae0f06518a5b9ef4e46c973d63a31921d0862f98c7a",
+  "repository": "lean4human/L4H-20261214-091310-78E4-LewisWonSparseCrosswordRookPlacementBound",
+  "reviewer_operation": "site-review--gaGKVF8Cou8JRgX7AJndjsVO7KEDX3M4I-r20kz2WA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "论文第 3 页定义棋盘、横纵白格段及 RP(G)，第 6 页猜想 2.4 由 $k=o(n)$、完整摆放计数不等式及存在渐近达界棋盘组成。冻结 README 第 5–26 行与英语登记逐字对应。登记中文第 71–73 行独立核对，题面各 15 个行内公式和三个陈列公式，定义各三个行内公式，中英文数学内容和定界配对相同，保留 $\\le$、$4k$、$(n-3k)!$ 和比值趋于 1。先固定任意 K，再取一个适用于所有相应布局的阈值。若有任意大尺寸存在违例，可在这些尺寸挑选违例棋盘形成反例族，因此与原文渐近上界一致。达界量词则同时存在 K 与 G，比值极限捕捉原文 “for some G”。登记的第 1 条文献为 Lewis 与 Won 的原猜想，第 2 条为同文定义，第 3 条为 Trureturing 的已有解答。双语定位均准确。固定 result 的上界分量与存在分量各有证明分支，修订适配二者均使用。",
+  "source_digest": "7ff16a73010bcc7c762253b2c273258dde67242c0579965f9cdef3ae875917b9",
+  "target_id": "proposition"
+}
