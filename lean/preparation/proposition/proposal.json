@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A crossword grid is an array of black and white squares.",
+      "id": "grid-and-black-count",
+      "lean_fragment": "/-- The black cells are the complement of the white cells. -/\nnoncomputable def lewisWon24BlackCount {n : ℕ} (W : Finset (LewisWon24Cell n)) : ℕ :=\n  Wᶜ.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A complete non-attacking rook placement is a subset of the white squares meeting each maximal contiguous horizontal or vertical run of white squares exactly once.",
+      "id": "complete-rook-count",
+      "lean_fragment": "/-- Both cells lie in the same maximal horizontal run of white cells. -/\ndef lewisWon24SameAcross {n : ℕ} (W : Finset (LewisWon24Cell n))\n    (c d : LewisWon24Cell n) : Prop :=\n  c.1 = d.1 ∧ ∀ j : Fin n, min c.2 d.2 ≤ j → j ≤ max c.2 d.2 → (c.1, j) ∈ W\n\n/-- Both cells lie in the same maximal vertical run of white cells. -/\ndef lewisWon24SameDown {n : ℕ} (W : Finset (LewisWon24Cell n))\n    (c d : LewisWon24Cell n) : Prop :=\n  c.2 = d.2 ∧ ∀ i : Fin n, min c.1 d.1 ≤ i → i ≤ max c.1 d.1 → (i, c.2) ∈ W\n\n/-- A set of white cells meeting each maximal white run exactly once. -/\ndef lewisWon24IsRookPlacement {n : ℕ} (W R : Finset (LewisWon24Cell n)) : Prop :=\n  R ⊆ W ∧\n  (∀ c ∈ R, ∀ d ∈ R, c ≠ d → ¬ lewisWon24SameAcross W c d ∧ ¬ lewisWon24SameDown W c d) ∧\n  ∀ c ∈ W, (∃ d ∈ R, lewisWon24SameAcross W c d) ∧ (∃ d ∈ R, lewisWon24SameDown W c d)\n\nopen Classical in\n/-- The number of complete non-attacking rook placements on the grid with white cells `W`. -/\nnoncomputable def lewisWon24RookCount {n : ℕ} (W : Finset (LewisWon24Cell n)) : ℕ :=\n  (W.powerset.filter (fun R => lewisWon24IsRookPlacement W R)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an $n\\times n$ crossword grid $G$, let $|\\mathrm{RP}(G)|$ count its complete non-attacking rook placements. For a grid with $k$ black squares, set\n$$\nB(n,k)=\\frac{n^{4k}}{2^{4k}}\\,(n-3k)!.\n$$",
+      "id": "bound-scale",
+      "lean_fragment": "/-- The conjectured upper bound as a real number. -/\nnoncomputable def lewisWon24Bound (n k : ℕ) : ℝ :=\n  ((n : ℝ) / 2) ^ (4 * k) * (n - 3 * k)!",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The condition $k=o(n)$ means $k(n)/n\\to0$ as $n\\to\\infty$.",
+      "id": "sparse-sequence",
+      "lean_fragment": "  (∀ K : ℕ → ℕ, (fun n => (K n : ℝ)) =o[atTop] (fun n => (n : ℝ)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. For every sequence of nonnegative integers $k=k(n)$ with $k=o(n)$, for all sufficiently large $n$, every $n\\times n$ crossword grid $G$ with exactly $k(n)$ black squares satisfies\n$$\n|\\mathrm{RP}(G)|\\le B(n,k(n)).\n$$",
+      "id": "eventual-uniform-upper-bound",
+      "lean_fragment": "  (∀ K : ℕ → ℕ, (fun n => (K n : ℝ)) =o[atTop] (fun n => (n : ℝ)) →\n    ∀ᶠ n in atTop, ∀ W : Finset (LewisWon24Cell n), lewisWon24BlackCount W = K n →\n      (lewisWon24RookCount W : ℝ) ≤ lewisWon24Bound n (K n)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. There exist a sequence $k=k(n)$ with $k=o(n)$ and $n\\times n$ crossword grids $G_n$ with exactly $k(n)$ black squares such that\n$$\n\\lim_{n\\to\\infty}\\frac{|\\mathrm{RP}(G_n)|}{B(n,k(n))}=1.\n$$",
+      "id": "asymptotic-attainment",
+      "lean_fragment": "  (∃ (K : ℕ → ℕ) (G : (n : ℕ) → Finset (LewisWon24Cell n)),\n    (fun n => (K n : ℝ)) =o[atTop] (fun n => (n : ℝ)) ∧\n    (∀ n, lewisWon24BlackCount (G n) = K n) ∧\n    Tendsto (fun n => (lewisWon24RookCount (G n) : ℝ) / lewisWon24Bound n (K n)) atTop (𝓝 1))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fd5b7daec46cb90a7226f1678c51663260dfcc13",
+  "reading": {
+    "en": {
+      "contribution": "The target pairs an eventual upper bound uniform over all boards of each sufficiently large size for a given sublinear black-square count sequence with the existence of a sublinear sequence and a board family whose count-to-bound ratio tends to one.",
+      "credit": "Joel Brewster Lewis and Robert Won posed both clauses in Conjecture 2.4 of arXiv:2609.03081v1, p. 6. The registered Trureturing result at revision e8bd6db8a211dcdeabcfcf3273bb7386c014808d supplies both the bound and a centered-diagonal witness.",
+      "motivation": "For square crossword grids with a sublinear number of black squares, Lewis and Won asked for a sharp scale for the number of complete non-attacking rook placements.",
+      "statement": "For an $n\\times n$ crossword grid $G$, let $|\\mathrm{RP}(G)|$ count its complete non-attacking rook placements. For a grid with $k$ black squares, set\n$$\nB(n,k)=\\frac{n^{4k}}{2^{4k}}\\,(n-3k)!.\n$$\n\n1. For every sequence of nonnegative integers $k=k(n)$ with $k=o(n)$, for all sufficiently large $n$, every $n\\times n$ crossword grid $G$ with exactly $k(n)$ black squares satisfies\n$$\n|\\mathrm{RP}(G)|\\le B(n,k(n)).\n$$\n\n2. There exist a sequence $k=k(n)$ with $k=o(n)$ and $n\\times n$ crossword grids $G_n$ with exactly $k(n)$ black squares such that\n$$\n\\lim_{n\\to\\infty}\\frac{|\\mathrm{RP}(G_n)|}{B(n,k(n))}=1.\n$$",
+      "title": "Lewis–Won Conjecture 2.4 on a sharp rook-placement bound for crossword grids with few black squares"
+    },
+    "zh": {
+      "contribution": "目标要求每个次线性黑格数序列在充分大尺寸下有对所有布局一致的上界，并要求存在一个次线性序列及相应棋盘族，使计数与上界的比值趋于一。",
+      "credit": "Joel Brewster Lewis 与 Robert Won 在 arXiv:2609.03081v1 第 6 页的猜想 2.4 提出两项结论。登记的 Trureturing 固定版本 e8bd6db8a211dcdeabcfcf3273bb7386c014808d 给出上界及居中对角线达界证人。",
+      "motivation": "Lewis 与 Won 研究黑格数随边长次线性增长时，方形填字棋盘能容纳多少种完整且互不攻击的车摆放。",
+      "statement": "设 $|\\mathrm{RP}(G)|$ 为 $n\\times n$ 填字棋盘 $G$ 上完整且互不攻击的车摆放数。对含 $k$ 个黑格的棋盘，令\n$$\nB(n,k)=\\frac{n^{4k}}{2^{4k}}\\,(n-3k)!.\n$$\n\n1. 对任意满足 $k=o(n)$ 的非负整数序列 $k=k(n)$，当 $n$ 充分大时，每个恰含 $k(n)$ 个黑格的 $n\\times n$ 填字棋盘 $G$ 都满足\n$$\n|\\mathrm{RP}(G)|\\le B(n,k(n)).\n$$\n\n2. 存在满足 $k=o(n)$ 的序列 $k=k(n)$ 和一族恰含 $k(n)$ 个黑格的 $n\\times n$ 填字棋盘 $G_n$，使得\n$$\n\\lim_{n\\to\\infty}\\frac{|\\mathrm{RP}(G_n)|}{B(n,k(n))}=1.\n$$",
+      "title": "黑格稀少的填字棋盘上完整车摆放的渐近最优上界（Lewis–Won 猜想 2.4）"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-091310-78E4-LewisWonSparseCrosswordRookPlacementBound",
+  "review_scope": {
+    "boundary_cases": "当 n>0 且 3K(n)≤n 时，上界严格为正，阶乘参数是通常的非负差。小 o 最终保证这个范围。Lean 以自然数截断减法和全定义实数除法处理有限前缀。K=0 时，全白棋盘恰有 n! 个摆放并达到上界。无白格时，空摆放满足白格段条件。",
+    "correspondence": {
+      "conclusion": "第一项对每个 K 给出最终同时适用于该尺度所有 W 的实数不等式。第二项同时存在 K 和依 n 取值的棋盘族 G，要求每个 n 的黑格数相等及计数除以上界的极限为一。",
+      "correspondence": "冻结 Target.lean 的 wishpool_target_prop 恰采用这两个分句的合取。第 35–36 行把分式幂写为实数 (n/2) 的 4k 次幂，并以自然数阶乘作乘因子。小 o 和趋向无穷的极限精确落实原题的渐近措辞。",
+      "definitions": "Fin n × Fin n 表示方形坐标，白格集 W 的补集计黑格。对同一行或列，从一端到另一端的闭区间全白恰刻画同一极大白格段。对白格子集检验互斥及覆盖并计数，得到论文的完整摆放数。",
+      "hypotheses": "自然数值 K 表示非负黑格数。两分句都要求实数提升后的 K 相对 n 为小 o，并用精确黑格数等式把布局与 K 关联。原论文第 2 节允许所有黑白布局。",
+      "reviewer": "site-review--gaGKVF8Cou8JRgX7AJndjsVO7KEDX3M4I-r20kz2WA",
+      "scope": "覆盖猜想 2.4 全文。量词范围是任意方形黑白布局与一个达界棋盘族。论文第 8 页第 3 节对 sparse 的不共边定义属于另一节。固定解答另含极值比值的平方根阈值和更强的达界证人。",
+      "source_statement": "论文第 2 节猜想 2.4 位于印刷及 PDF 第 6 页，定义见第 3 页。冻结 README 第 5–18 行明确写出论文的 $k=o(n)$ 条件、$n^{4k}(n-3k)!/2^{4k}$ 上界及 “for some G” 的渐近达到。登记中英文各有三处陈列公式，逐项一致。"
+    },
+    "dependencies": "Target.lean 只导入 Mathlib。固定上游 result 的第 40–42 行和第 52–57 行覆盖两个分句，第 60 行和第 63–64 行分派对应证明。修订候选 Solution.lean 提取两项合取分量。适配涉及同尺寸坐标、补集计数、完整摆放计数及上界的定义等价。当前结论基于冻结源码和所附解答的静态复核。",
+    "domains": "n、k 和 K 的值为自然数。棋盘与摆放分别用有限坐标集与其子集表示。整数计数、自然数指数和阶乘嵌入实数上界及比值的表达式，极限沿自然数 atTop。",
+    "nonvacuity": "小 o 最终保证 K(n)≤n²，因而最终每个尺寸都有相应布局。固定上游给出 K(n)=⌊√⌊√n⌋⌋ 的居中对角线棋盘族，黑格数趋于无穷且比值趋于一。单个居中黑格也提供正黑格数的独立数学例子。",
+    "preparer": "site-publication-fd5b7daec46cb90a7226f1678c51663260dfcc13",
+    "reviewer": "site-review--gaGKVF8Cou8JRgX7AJndjsVO7KEDX3M4I-r20kz2WA",
+    "source_sha256": "7ff16a73010bcc7c762253b2c273258dde67242c0579965f9cdef3ae875917b9",
+    "target_digest": "233d8b75fa1d49fc1be47c03e9ac34a3a7e80f8b03871fbecd82881d97a7c107"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Joel Brewster Lewis",
+      "Robert Won"
+    ],
+    "locator": "Section 2, Conjecture 2.4, printed and PDF page 6. Grid and complete rook-placement definitions on page 3.",
+    "path": "README.md",
+    "prior_credit": "Lewis and Won stated both clauses in the original preprint. Trureturing’s fixed formal proof establishes the eventual upper bound for every sparse black-square sequence and produces a family attaining the bound asymptotically with a growing number of black squares.",
+    "revision": "fd5b7daec46cb90a7226f1678c51663260dfcc13",
+    "sha256": "7ff16a73010bcc7c762253b2c273258dde67242c0579965f9cdef3ae875917b9"
+  },
+  "source_digest": "7ff16a73010bcc7c762253b2c273258dde67242c0579965f9cdef3ae875917b9",
+  "sources": {
+    "README.md": {
+      "sha256": "7ff16a73010bcc7c762253b2c273258dde67242c0579965f9cdef3ae875917b9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter Asymptotics\nopen scoped Nat Topology\n\n/-- A cell of a square crossword grid, indexed by row and column. -/\nabbrev LewisWon24Cell (n : ℕ) := Fin n × Fin n\n\n/-- Both cells lie in the same maximal horizontal run of white cells. -/\ndef lewisWon24SameAcross {n : ℕ} (W : Finset (LewisWon24Cell n))\n    (c d : LewisWon24Cell n) : Prop :=\n  c.1 = d.1 ∧ ∀ j : Fin n, min c.2 d.2 ≤ j → j ≤ max c.2 d.2 → (c.1, j) ∈ W\n\n/-- Both cells lie in the same maximal vertical run of white cells. -/\ndef lewisWon24SameDown {n : ℕ} (W : Finset (LewisWon24Cell n))\n    (c d : LewisWon24Cell n) : Prop :=\n  c.2 = d.2 ∧ ∀ i : Fin n, min c.1 d.1 ≤ i → i ≤ max c.1 d.1 → (i, c.2) ∈ W\n\n/-- A set of white cells meeting each maximal white run exactly once. -/\ndef lewisWon24IsRookPlacement {n : ℕ} (W R : Finset (LewisWon24Cell n)) : Prop :=\n  R ⊆ W ∧\n  (∀ c ∈ R, ∀ d ∈ R, c ≠ d → ¬ lewisWon24SameAcross W c d ∧ ¬ lewisWon24SameDown W c d) ∧\n  ∀ c ∈ W, (∃ d ∈ R, lewisWon24SameAcross W c d) ∧ (∃ d ∈ R, lewisWon24SameDown W c d)\n\nopen Classical in\n/-- The number of complete non-attacking rook placements on the grid with white cells `W`. -/\nnoncomputable def lewisWon24RookCount {n : ℕ} (W : Finset (LewisWon24Cell n)) : ℕ :=\n  (W.powerset.filter (fun R => lewisWon24IsRookPlacement W R)).card\n\n/-- The black cells are the complement of the white cells. -/\nnoncomputable def lewisWon24BlackCount {n : ℕ} (W : Finset (LewisWon24Cell n)) : ℕ :=\n  Wᶜ.card\n\n/-- The conjectured upper bound as a real number. -/\nnoncomputable def lewisWon24Bound (n k : ℕ) : ℝ :=\n  ((n : ℝ) / 2) ^ (4 * k) * (n - 3 * k)!\n\n/-- Lewis–Won Conjecture 2.4, eventual uniform upper bound and asymptotic attainment. -/\ndef wishpool_target_prop : Prop :=\n  (∀ K : ℕ → ℕ, (fun n => (K n : ℝ)) =o[atTop] (fun n => (n : ℝ)) →\n    ∀ᶠ n in atTop, ∀ W : Finset (LewisWon24Cell n), lewisWon24BlackCount W = K n →\n      (lewisWon24RookCount W : ℝ) ≤ lewisWon24Bound n (K n)) ∧\n  (∃ (K : ℕ → ℕ) (G : (n : ℕ) → Finset (LewisWon24Cell n)),\n    (fun n => (K n : ℝ)) =o[atTop] (fun n => (n : ℝ)) ∧\n    (∀ n, lewisWon24BlackCount (G n) = K n) ∧\n    Tendsto (fun n => (lewisWon24RookCount (G n) : ℝ) / lewisWon24Bound n (K n)) atTop (𝓝 1))\n",
+    "state": "preparing",
+    "target_digest": "233d8b75fa1d49fc1be47c03e9ac34a3a7e80f8b03871fbecd82881d97a7c107"
+  },
+  "target_id": "proposition"
+}
